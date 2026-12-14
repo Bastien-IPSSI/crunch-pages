@@ -1,8 +1,11 @@
 import sys
-from pyspark import SparkContext
+from pyspark import SparkConf, SparkContext
+
+MASTER = "spark://spark-master:7077"
 
 jour = sys.argv[1]
-sc = SparkContext(appName=f"pages_fr_{jour}")
+conf = SparkConf().setAppName(f"pages_fr_{jour}").setMaster(MASTER)
+sc = SparkContext(conf=conf)
 
 lignes = sc.textFile(f"/work/data/pageviews/{jour}/*.gz")
 
